@@ -28,8 +28,18 @@ app.get('/api/health', (req, res) => {
 });
  
 app.get('/api/quizzes', (req, res) => {
-    const quizzes = db.prepare('SELECT id, title, description FROM quizzes ORDER BY id').all();
-    res.json(quizzes);
+  const { search } = req.query;
+  let query = 'SELECT id, title, description FROM quizzes';
+  const params = [];
+
+  if (search) {
+    query += ' WHERE title LIKE ?';
+    params.push(`%${search}%`);
+  }
+
+  query += ' ORDER BY id';
+  const quizzes = db.prepare(query).all(params);
+  res.json(quizzes);
 });
 
 app.get('/api/quizzes/:id', (req, res) => {
