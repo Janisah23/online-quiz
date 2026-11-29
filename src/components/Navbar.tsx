@@ -47,12 +47,14 @@ function Navbar() {
             Quizzes
           </Link>
 
-          <Link
-            to="/my-results"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
-          >
-            My Results
-          </Link>
+          {loggedIn && (
+            <Link
+              to="/my-results"
+              className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
+            >
+              My Results
+            </Link>
+          )}
 
           {loggedIn ? (
             <button
